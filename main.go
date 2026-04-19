@@ -12,9 +12,9 @@ import (
 	"github.com/libp2p/go-libp2p"
 	"github.com/libp2p/go-libp2p/core/crypto"
 
-	"p2pchat/chat"
-	"p2pchat/discovery"
-	"p2pchat/ui"
+	"gotopeer/chat"
+	"gotopeer/discovery"
+	"gotopeer/ui"
 )
 
 func loadOrCreateIdentity() (crypto.PrivKey, error) {

@@ -9,7 +9,7 @@ import (
 	"github.com/libp2p/go-libp2p"
 	"github.com/libp2p/go-libp2p/core/host"
 
-	"p2pchat/chat"
+	"gotopeer/chat"
 )
 
 // newHost creates a libp2p host on a random loopback port and registers cleanup.

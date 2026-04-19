@@ -1,4 +1,4 @@
-module p2pchat
+module gotopeer
 
 go 1.25.7
 

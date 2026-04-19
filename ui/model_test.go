@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/libp2p/go-libp2p"
-	"p2pchat/chat"
+	"gotopeer/chat"
 )
 
 func newTestManager(t *testing.T) *chat.Manager {

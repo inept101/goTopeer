@@ -10,7 +10,7 @@ import (
 	"github.com/charmbracelet/bubbles/viewport"
 	tea "github.com/charmbracelet/bubbletea"
 
-	"p2pchat/chat"
+	"gotopeer/chat"
 )
 
 // chatMsg is a single line in the message history.
