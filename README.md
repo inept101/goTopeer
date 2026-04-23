@@ -1,4 +1,4 @@
-# p2p-chat
+# gotopeer
 
 A serverless, encrypted, anonymous peer-to-peer terminal chat built with [libp2p](https://libp2p.io/) and [Bubble Tea](https://github.com/charmbracelet/bubbletea).
 
@@ -39,58 +39,90 @@ No accounts. No central server. No data stored anywhere. Peers connect directly.
 
 ---
 
-## Installation
+## Quick Start
 
 **Prerequisites:** Go 1.22+
 
 ```bash
-git clone <this-repo>
-cd p2pchat
-go build -o p2pchat .        # Linux / macOS
-go build -o p2pchat.exe .    # Windows
+git clone https://github.com/inept101/goTopeer.git
+cd goTopeer
+```
+
+### Run without building
+
+```bash
+go run . --port 9000
+```
+
+That's it — no build step needed. Go compiles and runs in one command.
+
+### Or build a binary first
+
+```bash
+go build -o gotopeer .        # Linux / macOS
+go build -o gotopeer.exe .    # Windows
+
+./gotopeer --port 9000
 ```
 
 ---
 
-## Usage
+## Connecting to Someone
 
-### Same machine (two terminals)
+### On the same machine (two terminals)
 
+**Terminal 1** — start and note the address it prints:
 ```bash
-# Terminal 1
-./p2pchat --port 9000
-
-# Terminal 2 — copy the address shown in terminal 1
-./p2pchat --port 9001 --connect /ip4/127.0.0.1/tcp/9000/p2p/12D3KooW...
+go run . --port 9000
+```
+You'll see a line like:
+```
+listen: /ip4/127.0.0.1/tcp/9000/p2p/12D3KooWAbcd...
 ```
 
-### Same LAN (zero config)
+**Terminal 2** — paste that address after `--connect`:
+```bash
+go run . --port 9001 --connect /ip4/127.0.0.1/tcp/9000/p2p/12D3KooWAbcd...
+```
 
-Just run `./p2pchat` on both machines — mDNS auto-discovery connects them automatically within a few seconds.
+Both terminals will show `*** joined` and you can start chatting.
+
+> You can also get your address any time from inside the UI with `/address`.
+
+---
+
+### On the same Wi-Fi / LAN (zero config)
+
+Just run on both machines — they find each other automatically:
 
 ```bash
 # Machine A
-./p2pchat
+go run .
 
-# Machine B (same Wi-Fi / LAN)
-./p2pchat
-# *** …kMno joined  ← appears automatically
+# Machine B (same network)
+go run .
+# *** …kMno joined  ← appears on its own within a few seconds
 ```
 
-### Different networks (internet)
+No address sharing needed.
 
-Share your full multiaddr out-of-band (Signal, email, etc.).
+---
 
+### Over the internet (different networks)
+
+**Person A** — start and share their address:
 ```bash
-# Step 1: start the listener and get your address
-./p2pchat
-# Use /address inside the chat to see your public multiaddr
-
-# Step 2: the other person connects
-./p2pchat --connect /ip4/203.0.113.5/tcp/9000/p2p/12D3KooWBcn...
+go run . --port 9000
+# then type /address inside the chat
+# share the /ip4/<public-ip>/tcp/9000/p2p/12D3KooW... line
 ```
 
-> **Note on NAT:** If you're behind a home router, libp2p will attempt UPnP port mapping automatically (`NATPortMap`). If that fails, only peers who dial *you* will succeed — have the peer with the more accessible network listen.
+**Person B** — connect using that address:
+```bash
+go run . --connect /ip4/<public-ip>/tcp/9000/p2p/12D3KooW...
+```
+
+> **Behind a router?** libp2p tries UPnP port mapping automatically. If it doesn't work, the person with the more open network should be the one to share their address and wait for the other to connect.
 
 ---
 
@@ -158,7 +190,7 @@ The sender is identified by the stream's underlying connection (no spoofing poss
 ## Architecture
 
 ```
-p2pchat/
+gotopeer/
 ├── main.go            — flags, identity loading, libp2p host, program entry
 ├── chat/
 │   └── manager.go     — stream lifecycle, send/receive, peer tracking
